@@ -23,6 +23,7 @@ If you are looking for more in-depth information on each component, see the foll
 * The AutoWRFChem-Base repo and RUNME
 * WRF-Chem and adapting it for NEI 2011
 * Expected directory structure
+    - Obtaining data
 * The config step
     - Python namelist management program
 * The compilation step
