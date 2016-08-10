@@ -1,0 +1,2 @@
+# Getting Started for Users
+This page will describe how to use the AutoWRFChem program. If you are interested in contributing, see the [[Contributor Guidelines|Contributor-Guidelines]] and Getting Started (Contributors).
