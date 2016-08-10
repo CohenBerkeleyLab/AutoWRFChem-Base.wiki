@@ -29,3 +29,8 @@ If you are looking for more in-depth information on each component, see the foll
 * The compilation step
 * The prepinpt step
 * The run step
+
+## Extending AutoWRFChem
+We have done our best to make it possible for you to extend AutoWRFChem to cover your use cases.
+* Adding new WPS versions
+* Adding new chemistry option sets
