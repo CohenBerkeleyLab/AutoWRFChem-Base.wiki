@@ -20,7 +20,7 @@ Just want to run WRF-Chem? Let's go.
 
 ## More detailed instructions
 If you are looking for more in-depth information on each component, see the following pages.
-* The AutoWRFChem-Base repo and RUNME
+* [[The AutoWRFChem-Base repo and RUNME|Base Repo and RUNME]]
 * WRF-Chem and adapting it for NEI 2011
 * Expected directory structure
     - Obtaining data
