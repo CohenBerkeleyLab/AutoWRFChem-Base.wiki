@@ -20,3 +20,5 @@ WRF and WRF-Chem use a number of environmental variables to determine how they s
 - `WRF_KPP` which determines whether the kinetic pre-processor should be included in the chemistry code (this allows for more flexible customization of chemical mechanisms)
 - `YACC` which needs to be set if the KPP is used to give the path to the "yet another compiler compiler" executable.
 - `FLEX_LIB_DIR` which needs to be set if the KPP is used to give the path to the directory containing `libfl.a`, a library of lexical analysis functions used by the KPP.
+
+The typical setup to 
