@@ -32,3 +32,15 @@ The program is configured this way to ensure that the correct environmental vari
 The remaining three (`WRF_KPP`, `YACC`, and `FLEX_LIB_DIR`) are more involved. It will ask if you wish to use the KPP, and if so, both set `WRF_KPP=1` and check existing values for `YACC` and `FLEX_LIB_DIR`. If they are not already set in your shell, it will try to find the `yacc` executable and the location of `libfl.a`. As long as it finds both, it will set the `YACC` and `FLEX_LIB_DIR` variables appropriately. If not, you will need to still set these in your shell.
 
 If these are present in your shell, it will check their validity. `YACC` must contain the path to a valid file (though it does not test that it is in fact `yacc`). `FLEX_LIB_DIR` must point to a directory containing `libfl.a`. As with the first set of environmental variables, passing the `override` flag will use the usual method of automatically finding `yacc` and `libfl.a` whether or not you already have these variables set.
+
+
+## WRF and WPS configuration
+The `configure` scripts in `WRFV3` and `WPS` are also called.  You will still need to select the proper architecture for each. Note that it is *strongly recommended* that you choose one of the *dmpar* options for WRF, as WRF-Chem really needs to have a distributed memory architecture.
+
+For WPS, it is usually fine to select a serial option. In most cases, you will also want to choose a *NO_GRIB2* option.
+
+## Meteorology type and directory
+After configuring WRF and WPS, it will ask you to choose a meteorology type (NARR, or North American Regional Reanalysis is the only option currently) and give the directory where the raw met data is located.  The prepinput step uses the meteorology type to link the proper variable table for WPS, and the directory to link the raw met files to the WPS directory for WPS to read.
+
+
+## Edit namelists
