@@ -50,7 +50,9 @@ Finally, you will be given the opportunity to edit the WRF and WPS namelists.  T
 
 2. Groups of settings that should be changed together (particularly those affected by the choice of meteorology and chemistry) are modified through a single option, making it more convenient and less error prone.
 
-There are several components to this program; we will describe each one below.
+There are several components to this program; we will describe each one below.  
+
+This program is opened as the final step of the `config` step, but can be called at any time without doing all of the configuration with `./autowrfchem config namelist`.
 
 ### How namelists are stored
 One important concept to understand is how this program stores the namelists. When told to save the namelist, it will always write the options to the `namelist.input` and `namelist.wps` files in the same directory as itself (`AutoWRFChem/CONFIG`).  These will be linked to the necessary directories to be read by WRF, WPS, and the NEI emiss program.  However, this program can also write what is called a "pickle," which is a way that Python can save variables and objects to be read later. Normally, both the written namelist files and the pickle file will have the same settings; however, if you wish to temporarily modify the namelists, this program will save the written namelist files but *not* the pickle file. The pickle file can then be loaded later to restore the previous settings. There is no way to load the temporary changes at present.
@@ -71,8 +73,9 @@ In general, the options here fall into three categories:
 
 1. **Special options** (start/end date, domain, meteorology, chemistry): these are options that need special handling, either because the must be synchronized between the WRF and WPS namelists (start/end date and domain) or a single choice affects multiple namelist items (meteorology/chemistry). Additionally, setting the start/end date will automatically edit the run time in the WRF namelist (no more counting days on your fingers).
 
-2. **Other options** (WRF and WPS): This is where the remaining options can be set. For either namelist, you first choose the namelist section, and then the option to edit. There is no input validation here, although it will automatically add single quotes if needed to match whether the existing value had single quotes.
+2. **Other options** (WRF and WPS): This is where the remaining options can be set. For either namelist, you first choose the namelist section, and then the option to edit. There is no input validation here, although it will automatically add single quotes if needed to match whether the existing value had single quotes.  Some of the options managed by the first group of menus cannot be set through these menus (especially those relating to time period and domain).
 
 3. **Utilities**: These are pretty self-explanatory and also somewhat varied.
     - *Check NEI compatibility* will ensure that the namelist options will work the the NEI emiss program, as it is very picky about how the domains are defined.
     - *Select MOZBC file* will allow you to choose which MOZBC input file will be used for the boundary conditions. The program will automatically bring up this menu if you change the domain or time period. Note that this *requires* that there be a `MOZBC` folder as a sibling to the `AutoWRFChem` folder and that that folder contain the directory `data` (either as a link or real folder) that contains the MOZBC files.
+    - *Display WRF/WPS options* will allow you to print the current options for either a single namelist section or all sections.
