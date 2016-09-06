@@ -65,3 +65,14 @@ When the Python program launches, you are given several options for which nameli
 3. **Load and pair of WRF/WPS namelists:** Similarly to the `DOMAINS` folder, a `NAMELISTS` folder is created the first time this program is run. Here, both WRF and WPS namelists can be stored, either manually, or by choosing the appropriate option when saving the namelists. You can load any combination of a WPS and WRF namelist. This is useful to switch between set ups.
 
 4. **Modify the current namelists:** This loads the last *permanent* namelists created. That means that it loads the pickle file, rather than reading the written namelists. As discussed in **How namelists are stored**, you can only load permanent namelist file changes, not temporary ones.
+
+### Editing the namelists
+In general, the options here fall into three categories:
+
+1. **Special options** (start/end date, domain, meteorology, chemistry): these are options that need special handling, either because the must be synchronized between the WRF and WPS namelists (start/end date and domain) or a single choice affects multiple namelist items (meteorology/chemistry). Additionally, setting the start/end date will automatically edit the run time in the WRF namelist (no more counting days on your fingers).
+
+2. **Other options** (WRF and WPS): This is where the remaining options can be set. For either namelist, you first choose the namelist section, and then the option to edit. There is no input validation here, although it will automatically add single quotes if needed to match whether the existing value had single quotes.
+
+3. **Utilities**: These are pretty self-explanatory and also somewhat varied.
+    - *Check NEI compatibility* will ensure that the namelist options will work the the NEI emiss program, as it is very picky about how the domains are defined.
+    - *Select MOZBC file* will allow you to choose which MOZBC input file will be used for the boundary conditions. The program will automatically bring up this menu if you change the domain or time period. Note that this *requires* that there be a `MOZBC` folder as a sibling to the `AutoWRFChem` folder and that that folder contain the directory `data` (either as a link or real folder) that contains the MOZBC files.
