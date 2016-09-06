@@ -44,3 +44,24 @@ After configuring WRF and WPS, it will ask you to choose a meteorology type (NAR
 
 
 ## Edit namelists
+Finally, you will be given the opportunity to edit the WRF and WPS namelists.  This is done through a Python program that acts as an interface between you and the namelists.  This provides two advantages over editing the namelists manually:
+
+1. Options that need to be synchronized between the WRF and WPS namelists are automatically synchronized
+
+2. Groups of settings that should be changed together (particularly those affected by the choice of meteorology and chemistry) are modified through a single option, making it more convenient and less error prone.
+
+There are several components to this program; we will describe each one below.
+
+### How namelists are stored
+One important concept to understand is how this program stores the namelists. When told to save the namelist, it will always write the options to the `namelist.input` and `namelist.wps` files in the same directory as itself (`AutoWRFChem/CONFIG`).  These will be linked to the necessary directories to be read by WRF, WPS, and the NEI emiss program.  However, this program can also write what is called a "pickle," which is a way that Python can save variables and objects to be read later. Normally, both the written namelist files and the pickle file will have the same settings; however, if you wish to temporarily modify the namelists, this program will save the written namelist files but *not* the pickle file. The pickle file can then be loaded later to restore the previous settings. There is no way to load the temporary changes at present.
+
+### Loading namelists
+When the Python program launches, you are given several options for which namelists to load. 
+
+1. **Load the template namelists:** these are files with the proper settings for a simple chemistry run using NEI and MEGAN emissions with MOZBC boundary conditions.  You can then modify them to fit your domain.
+
+2. **Load a WPS domain:** The first time this Python program is run, it will create the folder `DOMAINS` in the same folder as itself (`AutoWRFChem/CONFIG`). The intended behavior is that you will place WPS namelists in this folder. When you choose "Load a WPS domain," it will then list the files in this folder. Choose one, and it will use that as the basis for the domain, and load the template WRF namelist, making sure to synchronize the domain options.
+
+3. **Load and pair of WRF/WPS namelists:** Similarly to the `DOMAINS` folder, a `NAMELISTS` folder is created the first time this program is run. Here, both WRF and WPS namelists can be stored, either manually, or by choosing the appropriate option when saving the namelists. You can load any combination of a WPS and WRF namelist. This is useful to switch between set ups.
+
+4. **Modify the current namelists:** This loads the last *permanent* namelists created. That means that it loads the pickle file, rather than reading the written namelists. As discussed in **How namelists are stored**, you can only load permanent namelist file changes, not temporary ones.
